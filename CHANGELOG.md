@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.2.0](https://github.com/WebFiori/vuetifyCore/compare/v3.1.1...v3.2.0) (2026-11-29)
+
+
+### Features
+
+* **cli:** add Vuetify version selection to create-vuetify-theme ([2047511](https://github.com/WebFiori/vuetifyCore/commit/2047511e1ca40cc4ee91198defb55dabaa5fe5f4))
+* **theme:** add Vuetify 4 support ([2d48c5c](https://github.com/WebFiori/vuetifyCore/commit/2d48c5c98526656608a5770133e37c2064b968c9))
+
 ## [3.1.0](https://github.com/WebFiori/vuetifyCore/compare/v3.0.4...v3.1.0) (2026-09-24)
 
 
