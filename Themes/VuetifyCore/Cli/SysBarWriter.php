@@ -17,12 +17,14 @@ class SysBarWriter extends ClassWriter {
      * @var string
      */
     private $wf;
+    private $version;
     public function __construct(VuetifyThemeClassWriter $writer) {
         parent::__construct('SystemBarSection', $writer->getPath(), $writer->getNamespace());
 
         $this->addUseStatement(WebPage::class);
         $this->addUseStatement(HTMLNode::class);
         $this->wf = $writer->getWireframe();
+        $this->version = $writer->getVersion();
     }
     public function getWireframe() : string {
         return $this->wf;
@@ -38,9 +40,14 @@ class SysBarWriter extends ClassWriter {
         ]);
         $wireframe = $this->getWireframe();
 
-        $this->append('parent::__construct(\'v-system-bar\', [', 2);
-        $this->append("'app'", 3);
-        $this->append(']);', 2);
+        if ($this->version == 2) {
+            $this->append('parent::__construct(\'v-system-bar\', [', 2);
+            $this->append("'app'", 3);
+            $this->append(']);', 2);
+        } else {
+            // Layout is automatic since Vuetify 3. The 'app' prop was removed.
+            $this->append('parent::__construct(\'v-system-bar\');', 2);
+        }
         $this->append("\$this->addChild('v-spacer');", 2);
         $this->append("\$this->addChild('v-icon')->text('mdi-square');", 2);
         $this->append("\$this->addChild('v-icon')->text('mdi-circle');", 2);

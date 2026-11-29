@@ -13,11 +13,13 @@ use WebFiori\Ui\HTMLNode;
  */
 class VuetifyThemeClassWriter extends ClassWriter {
     private $wireframe;
+    private $version;
 
     public function __construct(array $classInfoArr) {
         parent::__construct($classInfoArr['name'], $classInfoArr['path'], $classInfoArr['namespace']);
 
         $this->wireframe = $classInfoArr['wireframe'];
+        $this->version = $classInfoArr['version'] ?? 4;
         $ns = $this->getNamespace();
         
         $this->addUseStatement(VuetifyThemeCore::class);
@@ -33,6 +35,14 @@ class VuetifyThemeClassWriter extends ClassWriter {
     }
     public function getWireframe() {
         return $this->wireframe;
+    }
+    /**
+     * Returns the major version of Vuetify that the theme is generated for.
+     * 
+     * @return int 2, 3 or 4.
+     */
+    public function getVersion() : int {
+        return $this->version;
     }
     private function writeAside() {
         $writer = new SideSectionWriter($this);
@@ -80,7 +90,7 @@ class VuetifyThemeClassWriter extends ClassWriter {
 
         if ($this->getWireframe() == 'System Bar' || $this->getWireframe() == 'Inbox') {
             $this->append('$this->setAfterLoaded(function ('.$this->getName().' $theme) {', 2);
-            $this->append("\$theme->getPage()->getChildByID('app')->insert(new SystemBarSection(\$theme->getPage()), 0);;", 3);
+            $this->append("\$theme->getPage()->getChildByID('app')->insert(new SystemBarSection(\$theme->getPage()), 0);", 3);
             $this->append('});', 2);
             $this->writeSysBar();
         }

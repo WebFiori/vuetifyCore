@@ -2,7 +2,9 @@
 
 namespace Themes\VuetifyCore\Cli;
 
+use Themes\VuetifyCore\VueHeadSectionV2;
 use Themes\VuetifyCore\VueHeadSectionV3;
+use Themes\VuetifyCore\VueHeadSectionV4;
 use WebFiori\Framework\Ui\WebPage;
 use WebFiori\Framework\Writers\ClassWriter;
 use WebFiori\Ui\HeadNode;
@@ -13,11 +15,23 @@ use WebFiori\Ui\HeadNode;
  * @author Ibrahim
  */
 class HeadSectionWriter extends ClassWriter {
+    /**
+     * 
+     * @var string
+     */
+    private $parentClass;
     public function __construct(VuetifyThemeClassWriter $writer) {
         parent::__construct('HeadSection', $writer->getPath(), $writer->getNamespace());
         $this->addUseStatement(WebPage::class);
         $this->addUseStatement(HeadNode::class);
-        $this->addUseStatement(VueHeadSectionV3::class);
+
+        $parent = [
+            2 => VueHeadSectionV2::class,
+            3 => VueHeadSectionV3::class,
+            4 => VueHeadSectionV4::class
+        ][$writer->getVersion()] ?? VueHeadSectionV4::class;
+        $this->parentClass = substr($parent, strrpos($parent, '\\') + 1);
+        $this->addUseStatement($parent);
     }
     public function writeClassBody() {
 
@@ -30,7 +44,7 @@ class HeadSectionWriter extends ClassWriter {
             'page' => 'WebPage'
         ]);
         $this->append([
-            'parent::__construct();',
+            'parent::__construct($page);',
             '//TODO: Add any extra JS or Css files here in addition to meta tags.',
         ], 2);
         $this->append('}', 1);
@@ -44,7 +58,7 @@ class HeadSectionWriter extends ClassWriter {
     }
 
     public function writeClassDeclaration() {
-        $this->append("class ".$this->getName().' extends VueHeadSectionV3 {');
+        $this->append("class ".$this->getName().' extends '.$this->parentClass.' {');
     }
 
 }

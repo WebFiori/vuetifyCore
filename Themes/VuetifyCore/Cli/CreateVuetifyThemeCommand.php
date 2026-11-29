@@ -11,6 +11,15 @@ use WebFiori\Cli\Command;
  */
 class CreateVuetifyThemeCommand extends Command {
     /**
+     * Supported Vuetify versions. The key is the label shown to the user and
+     * the value is the major version number.
+     */
+    const VUETIFY_VERSIONS = [
+        'Vuetify 4' => 4,
+        'Vuetify 3' => 3,
+        'Vuetify 2' => 2
+    ];
+    /**
      * Creates new instance of the class.
      */
     public function __construct() {
@@ -33,10 +42,13 @@ class CreateVuetifyThemeCommand extends Command {
             "Side Navigation",
         ];
         $wireframe = $this->select('Select theme wireframe:', $wireframes, 0);
+        $versions = self::VUETIFY_VERSIONS;
+        $versionLabel = $this->select('Select Vuetify version:', array_keys($versions), 0);
         $classInfo = $this->getClassInfo();
         $classInfo['wireframe'] = $wireframe;
+        $classInfo['version'] = $versions[$versionLabel];
         $creator = new VuetifyThemeClassWriter($classInfo);
-        $this->println("Creating new vuetify theme based on '$wireframe' wireframe...");
+        $this->println("Creating new vuetify theme based on '$wireframe' wireframe ($versionLabel)...");
         $creator->writeClass();
         $this->println('Your theme was successfully created.');
 
