@@ -48,16 +48,20 @@ abstract class VuetifyThemeCore extends Theme {
             $page->getChildByID('main-content-area')->setNodeName('v-main');
 
             // Pick the Vue initializer that matches the active head section.
-            // VUE_VERSION is defined by VueHeadSectionV2 (2.x) or VueHeadSectionV3 (3.x).
+            // VUE_VERSION and VUETIFY_VERSION are defined by VueHeadSectionV2,
+            // VueHeadSectionV3 or VueHeadSectionV4. Vuetify 4 runs on Vue 3, so
+            // the Vuetify major version is checked first.
             $initFile = 'default.js';
 
-            if (defined('VUE_VERSION')) {
+            if (defined('VUETIFY_VERSION') && (int) explode('.', VUETIFY_VERSION)[0] >= 4) {
+                $initFile = 'default-v4.js';
+            } else if (defined('VUE_VERSION')) {
                 $majorVue = (int) explode('.', VUE_VERSION)[0];
                 $initFile = $majorVue >= 3 ? 'default-v3.js' : 'default-v2.js';
             }
             $page->getDocument()->addChild('script', [
                 'id' => 'vue-init',
-                'src' => 'https://cdn.jsdelivr.net/gh/webfiori/vuetifyCore@2.x.x/Themes/VuetifyCore/'.$initFile
+                'src' => 'https://cdn.jsdelivr.net/gh/webfiori/vuetifyCore@v3/Themes/VuetifyCore/'.$initFile
             ]);
         });
     }
